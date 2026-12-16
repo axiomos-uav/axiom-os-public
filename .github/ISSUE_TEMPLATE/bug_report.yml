@@ -1,0 +1,68 @@
+name: Bug report
+description: Report a defect in the public tree. Security bugs do not belong here.
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. If this could bypass boot integrity, command authentication, the audit log, or signed updates, stop and use GitHub private vulnerability reporting. See SECURITY.md. Do not file it here.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What went wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Commands, inputs, and the commit you ran.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Commit SHA, Rust version, and whether this was a host test, QEMU, or an image build.
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - axkey
+        - axsign
+        - axld
+        - axota
+        - axverify
+        - axconsole
+        - yocto
+        - scripts
+        - docs
+        - other
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and did not find this report.
+          required: true
+        - label: This is not a security vulnerability. Security reports go through private vulnerability reporting (SECURITY.md).
+          required: true

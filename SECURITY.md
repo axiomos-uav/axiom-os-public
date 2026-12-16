@@ -11,9 +11,15 @@ Software-key builds are for development and QEMU. The production image recipe re
 
 ## Reporting a vulnerability
 
-Please do not open a public GitHub issue for a flaw that could bypass boot integrity, command authentication, the audit log, or signed updates.
+Please do not open a public GitHub issue, discussion, or pull request for a flaw that could bypass boot integrity, command authentication, the audit log, or signed updates.
 
-Email **engineering@axiom-os.io** with:
+Use GitHub private vulnerability reporting:
+
+<https://github.com/axiomos-uav/axiom-os-public/security/advisories/new>
+
+The same process is linked from the security policy page, which shows this file: <https://github.com/axiomos-uav/axiom-os-public/security/policy>.
+
+If you cannot use that form, email **engineering@axiom-os.io** with:
 
 - The component (`axkey`, `axsign`, `axld`, `axota`, `axverify`, `axconsole`, a Yocto image, or a script)
 - The commit or image stamp, if you know it

@@ -93,7 +93,7 @@ The lab image is not the verified-boot image. The P1 WIC is the one with a signe
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities privately. See [SECURITY.md](SECURITY.md).
+Changes go through a pull request to `main`. See [CONTRIBUTING.md](CONTRIBUTING.md) for reviews, CI, DCO sign-off, branch names, and how to run the tests. Community standards are in [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Report vulnerabilities privately. See [SECURITY.md](SECURITY.md).
 
 ## License
 

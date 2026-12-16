@@ -1,0 +1,63 @@
+name: Feature request
+description: Suggest a change to the public tree. Security bugs do not belong here.
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion. If this describes an unfixed way to bypass boot integrity, command authentication, the audit log, or signed updates, use GitHub private vulnerability reporting instead. See SECURITY.md.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What should change?
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is hard or missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: How should it work, and which crate, script, or image does it touch?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Other approaches you considered.
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - axkey
+        - axsign
+        - axld
+        - axota
+        - axverify
+        - axconsole
+        - yocto
+        - scripts
+        - docs
+        - other
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and did not find this request.
+          required: true
+        - label: This is not a security vulnerability. Security reports go through private vulnerability reporting (SECURITY.md).
+          required: true

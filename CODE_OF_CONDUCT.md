@@ -59,8 +59,15 @@ representative at an online or offline event.
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the community leaders responsible for enforcement at
-meddhia.bf@gmail.com.
+reported to the community leaders responsible for enforcement by contacting
+the maintainer privately on GitHub. The maintainer is
+[@mohameddhia](https://github.com/mohameddhia). Open a private security
+advisory on this repository (visible only to you and the maintainers) and
+title it as a Code of Conduct report:
+
+<https://github.com/axiomos-uav/axiom-os-public/security/advisories/new>
+
+Do not open a public issue.
 All complaints will be reviewed and investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the

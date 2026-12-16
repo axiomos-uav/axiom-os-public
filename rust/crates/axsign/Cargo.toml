@@ -1,0 +1,36 @@
+[package]
+name = "axsign"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Axiom OS protocol-level command authentication"
+
+[lib]
+name = "axsign"
+path = "src/lib.rs"
+
+[[bin]]
+name = "axsign"
+path = "src/main.rs"
+
+[dependencies]
+axiom-types = { workspace = true }
+axiom-ports = { workspace = true }
+axiom-ipc = { workspace = true }
+axiom-config = { workspace = true }
+axkey = { workspace = true }
+axld = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+clap = { workspace = true }
+hex = { workspace = true }
+tracing = { workspace = true }
+signal-hook = { workspace = true }
+libc = { workspace = true }
+socket2 = { workspace = true }
+ed25519-dalek = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+axverify = { workspace = true }

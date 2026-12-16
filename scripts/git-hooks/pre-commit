@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Fast gate: rustfmt only (full suite runs on pre-push).
+set -euo pipefail
+
+if [[ "${AXIOM_SKIP_HOOKS:-}" == "1" ]]; then
+  echo "pre-commit: skipped (AXIOM_SKIP_HOOKS=1)"
+  exit 0
+fi
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT/rust"
+echo "pre-commit: cargo fmt --all -- --check"
+cargo fmt --all -- --check
+echo "pre-commit: OK"

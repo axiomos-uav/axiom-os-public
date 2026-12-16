@@ -1,0 +1,23 @@
+[package]
+name = "axconsole"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Layer 5 HTTP console for Axiom OS fleet management (REST over Unix IPC)"
+publish = false
+
+[dependencies]
+axiom-ipc.workspace = true
+axiom-types.workspace = true
+# axum 0.8 keeps the whole HTTP graph within the Rust 1.85 staging MSRV and
+# avoids actix-web's mandatory `time` dependency, whose advisory fix requires
+# Rust > 1.85.
+axum = "0.8"
+libc.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio = { version = "1", features = ["full"] }
+
+[dev-dependencies]
+tempfile.workspace = true

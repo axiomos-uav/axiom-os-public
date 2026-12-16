@@ -1,0 +1,15 @@
+# Axiom OS A/B disk layout (AXIOM-SPEC-001) — P1 slice 1
+# boot 64MB | rootfsA 512MB (squashfs+verity) | rootfsB 512MB empty | data 1GB ext4
+#
+# Root is NOT mounted from WIC (dm-verity maps vda2 → /dev/dm-0). Only /data is a fstab/systemd mount.
+# GPT required for named partitions; default msdos rejects --part-name.
+
+bootloader --ptable gpt
+
+part /boot --source bootimg-partition --ondisk mmcblk0 --fstype=vfat --label boot --active --align 4096 --size 64
+
+part rootfsA --source rawcopy --sourceparams="file=${IMGDEPLOYDIR}/${IMAGE_LINK_NAME}.verity.img" --ondisk mmcblk0 --fstype=none --part-name rootfsA --align 4096 --fixed-size 512
+
+part rootfsB --ondisk mmcblk0 --fstype=none --part-name rootfsB --align 4096 --fixed-size 512
+
+part /data --ondisk mmcblk0 --fstype=ext4 --label data --align 4096 --size 1024

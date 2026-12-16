@@ -1,0 +1,66 @@
+#!/bin/sh
+# axiom-status - login posture summary (fail-soft: a missing tool or file
+# degrades one line, never blocks login). Pure ASCII, <=80 cols.
+set -u
+
+OK="" BAD="" WARN="" DIM="" OFF=""
+if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then
+    OK=$(printf '\033[32m'); BAD=$(printf '\033[31m'); WARN=$(printf '\033[33m')
+    DIM=$(printf '\033[2m'); OFF=$(printf '\033[0m')
+fi
+
+rule() { printf '  %s\n' "----------------------------------------------------------------"; }
+cell() { # $1=state -> colored [tag]
+    case "$1" in
+        active)  printf '%s[ OK ]%s' "$OK" "$OFF" ;;
+        failed)  printf '%s[FAIL]%s' "$BAD" "$OFF" ;;
+        *)       printf '%s[ ?  ]%s' "$WARN" "$OFF" ;;
+    esac
+}
+
+printf '\n'
+rule
+printf '  %s\n' "AXIOM OS - system posture"
+
+# Identity: image + trust profile
+PRETTY=""; PROFILE=""
+[ -r /etc/os-release ] && . /etc/os-release 2>/dev/null && PRETTY=${PRETTY_NAME:-}
+META=/usr/share/axiom/trust-build-metadata
+[ -r "$META" ] && PROFILE=$(sed -n 's/^profile=//p' "$META" | head -n 1)
+printf '  image   %s%s%s\n' "${PRETTY:-unknown}" "${PROFILE:+ | }" "${PROFILE:+trust profile: $PROFILE}"
+
+# Verity root hash (short) from the kernel command line. The hash is positional
+# inside dm-mod.create="... verity ... sha256 <root-hash> <salt>"; there is no
+# literal "hash=" token.
+VHASH=$(sed -n 's/.*[[:space:]]sha256[[:space:]]\([0-9a-f]\{64\}\).*/\1/p' /proc/cmdline 2>/dev/null | head -n 1)
+if [ -n "${VHASH:-}" ]; then
+    printf '  verity  %s%s..%s\n' "$DIM" "$(printf '%s' "$VHASH" | cut -c1-16)" "$OFF"
+fi
+
+# Kernel + uptime + load
+UP_S=$(cut -d. -f1 /proc/uptime 2>/dev/null || echo 0)
+UP_M=$((UP_S / 60)); UP_H=$((UP_M / 60))
+LOAD=$(cut -d' ' -f1-3 /proc/loadavg 2>/dev/null || echo unknown)
+printf '  kernel  %s | uptime %sh%sm | load %s\n' "$(uname -r 2>/dev/null || echo '?')" "$UP_H" $((UP_M % 60)) "$LOAD"
+
+# Trust services - the health check
+printf '  trust   '
+for s in axkey axld axsign axota; do
+    st=$(systemctl is-active "$s" 2>/dev/null) || st="failed"
+    printf ' %s %s%s' "$(cell "$st")" "$DIM" "$s$OFF"
+done
+printf '\n'
+
+# Data partition usage (fail-soft)
+if DU=$(df -h /data 2>/dev/null | awk 'NR==2 {print $5 " used (" $3 "/" $2 ")"}'); then
+    [ -n "$DU" ] && printf '  data    /data %s\n' "$DU"
+fi
+
+# Posture statement per trust profile
+case "$PROFILE" in
+    prod) printf '  %ssecurity posture: production | softkey banned%s\n' "$OK" "$OFF" ;;
+    lab)  printf '  %ssecurity posture: LAB | softkey allowed - not for production%s\n' "$WARN" "$OFF" ;;
+    *)    printf '  %ssecurity posture: unknown trust profile%s\n' "$WARN" "$OFF" ;;
+esac
+rule
+exit 0

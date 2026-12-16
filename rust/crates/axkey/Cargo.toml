@@ -1,0 +1,45 @@
+[package]
+name = "axkey"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Axiom OS key management — KeyBackend adapters (softkey / TPM)"
+
+[lib]
+name = "axkey"
+path = "src/lib.rs"
+
+[[bin]]
+name = "axkey"
+path = "src/main.rs"
+
+[features]
+default = ["softkey"]
+softkey = []
+no-softkey = []
+tpm2 = ["dep:aes-gcm"]
+tpm2-esapi = ["dep:tss-esapi"]
+
+[dependencies]
+axiom-types = { workspace = true }
+axiom-ports = { workspace = true }
+axiom-ipc = { workspace = true }
+axiom-config = { workspace = true }
+ed25519-dalek = { workspace = true }
+getrandom = { workspace = true }
+sha2 = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+clap = { workspace = true }
+hex = { workspace = true }
+libc = { workspace = true }
+rand = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+signal-hook = { workspace = true }
+tss-esapi = { version = "=7.7.0", optional = true }
+aes-gcm = { version = "0.10", optional = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

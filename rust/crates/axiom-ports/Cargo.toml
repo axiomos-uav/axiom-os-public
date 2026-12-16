@@ -1,0 +1,11 @@
+[package]
+name = "axiom-ports"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "SOLID ports (traits) for Axiom OS Trust Services"
+
+[dependencies]
+axiom-types = { workspace = true }
+serde_json = { workspace = true }

@@ -1,0 +1,55 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/axiom-types",
+    "crates/axiom-ports",
+    "crates/axiom-config",
+    "crates/axiom-ipc",
+    "crates/axkey",
+    "crates/axld",
+    "crates/axsign",
+    "crates/axota",
+    "crates/axctl",
+    "crates/axverify",
+    "crates/axiom-demo",
+    "crates/axconsole",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+authors = ["Axiom OS Project <engineering@axiom-os.io>"]
+
+[workspace.dependencies]
+axiom-types = { path = "crates/axiom-types" }
+axiom-ports = { path = "crates/axiom-ports" }
+axiom-config = { path = "crates/axiom-config" }
+axiom-ipc = { path = "crates/axiom-ipc" }
+axkey = { path = "crates/axkey" }
+axld = { path = "crates/axld" }
+axsign = { path = "crates/axsign" }
+axota = { path = "crates/axota" }
+axverify = { path = "crates/axverify" }
+ed25519-dalek = { version = "3", features = ["rand_core"] }
+# ed25519-dalek 3 pulls sha2 0.11; patches after 0.11.0 require Rust 1.88,
+# so Cargo.lock pins sha2 0.11.0 for the rust:1.85-bookworm staging image.
+# CSPRNG via the sys_rng backend (softkey generation in axkey).
+getrandom = { version = "0.4", features = ["sys_rng"] }
+sha2 = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+clap = { version = "4", features = ["derive"] }
+hex = "0.4"
+rand = "0.8"
+# MSRV 1.85 matches the rust:1.85-bookworm staging image. Disable tzdb/system
+# tz features: Axiom only needs UTC.
+jiff = { version = "=1.1.1", default-features = false, features = ["std", "serde"] }
+tempfile = "3"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+toml = "0.8"
+signal-hook = "0.3"
+libc = "0.2"
+socket2 = "0.5"

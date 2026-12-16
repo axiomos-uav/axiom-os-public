@@ -1,0 +1,23 @@
+{
+  "profile": "axiom-uav",
+  "compliance": ["EU_U-space_2021_664"],
+  "event_tags": {
+    "icao_address": true,
+    "flight_id": true,
+    "operator_id": true,
+    "u_space_category": true
+  },
+  "defaults": {
+    "icao_address": "000000",
+    "u_space_category": "U-S1"
+  },
+  "categories": [
+    "boot",
+    "cmd_received",
+    "cmd_rejected",
+    "ota_attempt",
+    "ota_applied",
+    "sensor",
+    "security_alert"
+  ]
+}

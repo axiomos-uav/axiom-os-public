@@ -1,0 +1,14 @@
+# Axiom OS RPi4-64 / CM4 P1 layout — FIT+verity (AXIOM-SPEC-001)
+# boot ~128MB (firmware + u-boot + fitImage) | rootfsA 512MB verity | rootfsB 512MB | data 1GB
+#
+# RPi firmware requires VFAT boot files; root is dm-verity on mmcblk0p2 (not mounted from WIC).
+
+bootloader --ptable gpt
+
+part /boot --source bootimg-partition --ondisk mmcblk0 --fstype=vfat --label boot --active --align 4096 --size 128
+
+part rootfsA --source rawcopy --sourceparams="file=${IMGDEPLOYDIR}/${IMAGE_LINK_NAME}.verity.img" --ondisk mmcblk0 --fstype=none --part-name rootfsA --align 4096 --fixed-size 512
+
+part rootfsB --ondisk mmcblk0 --fstype=none --part-name rootfsB --align 4096 --fixed-size 512
+
+part /data --ondisk mmcblk0 --fstype=ext4 --label data --align 4096 --size 1024

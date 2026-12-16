@@ -1,0 +1,9 @@
+FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
+
+SRC_URI:append = " \
+    file://dm-verity.cfg \
+    file://lockdown.cfg \
+    file://selinux.cfg \
+    file://seccomp.cfg \
+    file://axiom-harden.cfg \
+"

@@ -1,0 +1,36 @@
+[package]
+name = "axiom-demo"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Phase 1 host end-to-end demo"
+
+[[bin]]
+name = "axiom-demo"
+path = "src/main.rs"
+
+[dependencies]
+axiom-types = { workspace = true }
+axiom-config = { workspace = true }
+axkey = { workspace = true }
+axld = { workspace = true }
+axsign = { workspace = true }
+axota = { workspace = true }
+axverify = { workspace = true }
+clap = { workspace = true }
+serde_json = { workspace = true }
+hex = { workspace = true }
+tempfile = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+hex = { workspace = true }
+axkey = { workspace = true }
+axld = { workspace = true }
+axsign = { workspace = true }
+axota = { workspace = true }
+axverify = { workspace = true }
+axiom-types = { workspace = true }
+serde_json = { workspace = true }

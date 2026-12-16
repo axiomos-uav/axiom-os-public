@@ -1,0 +1,21 @@
+Axiom OS
+Copyright 2026 Axiom OS Project
+
+This product includes software developed by the Axiom OS Project
+(https://axiom-os.io — or successor project home).
+
+Contact: engineering@axiom-os.io
+
+---
+
+Third-party components
+
+Axiom OS builds on the Yocto Project / OpenEmbedded ecosystem and related
+meta-layers under `yocto/` (including but not limited to Poky/OE-Core,
+meta-openembedded, and meta-raspberrypi when present). Those components
+retain their own licenses and copyright notices as shipped in their
+respective source trees. Redistributors building images must comply with
+the licenses of all included packages in the resulting root filesystem.
+
+Rust crate dependencies are declared in `rust/Cargo.toml` and resolved
+via crates.io; see each crate's LICENSE for terms.

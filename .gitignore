@@ -1,0 +1,112 @@
+# =============================================================================
+# Axiom OS — .gitignore
+# Track: source, skills, Cursor rules/MCP, LaTeX sources, published PDFs
+# Ignore: builds, secrets, generated graphs, editor junk
+# =============================================================================
+
+# --- Secrets / local crypto material ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.softkey
+**/softkey.json
+**/keys.json
+# Dev OTA allowlists may contain internal hashes; keep examples only
+**/allowlist.json
+!**/allowlist.example.json
+
+# --- Rust ---
+rust/target/
+rust/.cargo-docker/
+**/target/
+**/*.rs.bk
+# Keep Cargo.lock for reproducible Trust Services builds
+# (do not ignore Cargo.lock)
+
+# --- Yocto / BitBake ---
+yocto/build/
+yocto/build-qemu/
+yocto/build-cm4/
+yocto/.venv/
+yocto/poky/
+yocto/meta-openembedded/
+yocto/meta-raspberrypi/
+yocto/downloads/
+yocto/sstate-cache/
+yocto/**/tmp/
+yocto/**/cache/
+yocto/**/buildhistory/
+yocto/meta-axiom/recipes-core/axiom-trust/files/bins/
+*.wic
+*.wic.bmap
+*.ext4
+*.rootfs.*
+
+# --- Graphify (regenerate with `graphify .`) ---
+graphify-out/
+
+# --- LaTeX build noise (keep .tex, .bib, .pdf) ---
+docs/**/*.aux
+docs/**/*.log
+docs/**/*.out
+docs/**/*.toc
+docs/**/*.fls
+docs/**/*.fdb_latexmk
+docs/**/*.synctex.gz
+docs/**/*.blg
+docs/**/*.bbl
+docs/**/*.run.xml
+docs/**/*-blx.bib
+docs/texput.log
+texput.log
+
+# --- Pitch / Python cache ---
+docs/pitch/__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.history/
+
+# --- Runtime data dirs if created at repo root ---
+/data/
+/var/
+/tmp/axiom-*/
+
+# --- Console ---
+console/.venv/
+console/**/__pycache__/
+
+# --- Fuzz corpora ---
+rust/fuzz/corpus/
+rust/fuzz/artifacts/
+rust/fuzz/target/
+
+# --- Cursor: keep rules + mcp; ignore local junk ---
+.cursor/**/*.log
+.cursor/**/cache/
+!.cursor/rules/
+!.cursor/mcp.json
+
+# --- Perf smoke local tee ---
+/perf-out/
+docs/compliance/evidence/perf/last-host-run.txt
+
+# --- Optional local overrides ---
+local.conf
+*.local
+.codex/
+.mimosa/
+.zcode/
+rust/.mimosa/

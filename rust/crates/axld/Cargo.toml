@@ -1,0 +1,42 @@
+[package]
+name = "axld"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Axiom OS audit log daemon — Merkle anchors"
+
+[lib]
+name = "axld"
+path = "src/lib.rs"
+
+[[bin]]
+name = "axld"
+path = "src/main.rs"
+
+[dependencies]
+axiom-types = { workspace = true }
+axiom-ports = { workspace = true }
+axiom-ipc = { workspace = true }
+axiom-config = { workspace = true }
+axkey = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+clap = { workspace = true }
+hex = { workspace = true }
+sha2 = { workspace = true }
+tracing = { workspace = true }
+signal-hook = { workspace = true }
+iota-sdk = { version = "1.1.5", optional = true, default-features = true }
+tokio = { version = "1", optional = true, default-features = false, features = [
+    "rt",
+    "macros",
+] }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+
+[features]
+default = []
+# Real Shimmer submit (Gate C M1.2). CI default builds omit this.
+iota-live = ["dep:iota-sdk", "dep:tokio"]

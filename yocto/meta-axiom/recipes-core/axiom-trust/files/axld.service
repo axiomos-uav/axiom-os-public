@@ -1,0 +1,16 @@
+[Unit]
+Description=Axiom OS audit log daemon (axld)
+After=axkey.service
+Requires=axkey.service
+
+[Service]
+UMask=0077
+Type=simple
+EnvironmentFile=-/etc/axiom/axiom-uav.env
+Environment=AXIOM_ALLOW_SOFTKEY=1
+ExecStart=/usr/bin/axld --device-id axiom-dev --events-dir /data/axiom/events --key-store /data/axiom/keys/softkey.json --socket /run/axiom/axld.sock
+Restart=on-failure
+RestartSec=1
+
+[Install]
+WantedBy=multi-user.target

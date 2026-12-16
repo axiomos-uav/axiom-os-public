@@ -1,0 +1,16 @@
+[Unit]
+Description=Axiom OS gated OTA daemon (axota)
+# axld is required for the OTA audit sink. The key-store daemon is NOT a
+# dependency: axota is keyless (GAP-P4-01) and a key-store service failure
+# must not block OTA start.
+After=axld.service
+Requires=axld.service
+
+[Service]
+UMask=0077
+Type=simple
+ExecStart=/usr/bin/axota --allowlist /data/axiom/ota/allowlist.json --socket /run/axiom/axota.sock
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

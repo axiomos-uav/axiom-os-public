@@ -1,0 +1,30 @@
+[package]
+name = "axverify"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Offline third-party Axiom OS log integrity verifier"
+
+[[bin]]
+name = "axverify"
+path = "src/main.rs"
+
+[lib]
+name = "axverify"
+path = "src/lib.rs"
+
+[dependencies]
+axiom-types = { workspace = true }
+axiom-ports = { workspace = true }
+axiom-config = { workspace = true }
+axkey = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+clap = { workspace = true }
+hex = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+axld = { workspace = true }

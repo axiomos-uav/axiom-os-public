@@ -1,0 +1,15 @@
+[package]
+name = "axiom-types"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Shared types for Axiom OS Trust Services"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+jiff = { workspace = true }
+hex = { workspace = true }
+sha2 = { workspace = true }

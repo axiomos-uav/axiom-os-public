@@ -1,0 +1,12 @@
+# axld configuration (device may override under /data/axiom/config/)
+[chain]
+endpoint = "local"
+anchor_interval_secs = 30
+
+[events]
+dir = "/data/axiom/events"
+batch_size = 8
+
+[keystore]
+path = "/data/axiom/keys/softkey.json"
+backend = "softkey"

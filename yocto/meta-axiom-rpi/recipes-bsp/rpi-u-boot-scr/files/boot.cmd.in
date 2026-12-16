@@ -1,0 +1,7 @@
+# Axiom P1: load signed FIT, apply verity bootargs overlay onto firmware FDT, bootm.
+fatload @@BOOT_MEDIA@@ 0:1 ${kernel_addr_r} fitImage
+imxtract ${kernel_addr_r} fdt-1 ${ramdisk_addr_r}
+fdt addr ${fdt_addr}
+fdt resize 0x10000
+fdt apply ${ramdisk_addr_r}
+bootm ${kernel_addr_r}#conf-1 - ${fdt_addr}

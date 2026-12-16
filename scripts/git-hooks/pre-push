@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Full local CI mirror before push.
+set -euo pipefail
+
+if [[ "${AXIOM_SKIP_HOOKS:-}" == "1" ]]; then
+  echo "pre-push: skipped (AXIOM_SKIP_HOOKS=1)"
+  exit 0
+fi
+
+ROOT="$(git rev-parse --show-toplevel)"
+echo "pre-push: ./scripts/ci-local.sh"
+exec "$ROOT/scripts/ci-local.sh"

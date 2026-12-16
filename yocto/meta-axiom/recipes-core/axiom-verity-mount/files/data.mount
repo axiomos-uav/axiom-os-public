@@ -1,0 +1,15 @@
+[Unit]
+Description=Axiom persistent data partition (LABEL=data)
+DefaultDependencies=no
+Conflicts=umount.target
+Before=local-fs.target
+After=systemd-fsck-root.service
+
+[Mount]
+What=/dev/disk/by-label/data
+Where=/data
+Type=ext4
+Options=defaults,nofail
+
+[Install]
+WantedBy=local-fs.target

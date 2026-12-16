@@ -1,0 +1,17 @@
+[Unit]
+Description=Axiom OS MAVLink command auth proxy (axsign)
+After=axkey.service axld.service
+# axsign appends every audit event through axld's IPC socket; it must not run
+# without the audit writer (fail closed).
+Requires=axkey.service axld.service
+
+[Service]
+UMask=0077
+Type=simple
+ExecStart=/usr/bin/axsign --device-id axiom-dev --key-store /data/axiom/keys/softkey.json --listen 0.0.0.0:14550
+Restart=always
+RestartSec=1
+# Fail-closed: while restarting, inbound commands are not forwarded
+
+[Install]
+WantedBy=multi-user.target

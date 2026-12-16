@@ -1,0 +1,17 @@
+[Unit]
+Description=Axiom OS key management (axkey)
+After=local-fs.target
+Before=axld.service axsign.service axota.service
+
+[Service]
+UMask=0077
+Type=simple
+# Lab/QEMU: softkey allowed. Prod image overrides AXIOM_ALLOW_SOFTKEY=0 + tpm2.
+Environment=AXIOM_ALLOW_SOFTKEY=1
+ExecStart=/usr/bin/axkey --store /data/axiom/keys/softkey.json --backend softkey --socket /run/axiom/axkey.sock
+RuntimeDirectory=axiom
+Restart=on-failure
+RestartSec=1
+
+[Install]
+WantedBy=multi-user.target

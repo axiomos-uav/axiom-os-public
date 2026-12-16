@@ -1,0 +1,33 @@
+[package]
+name = "axota"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Axiom OS blockchain-gated OTA engine"
+
+[lib]
+name = "axota"
+path = "src/lib.rs"
+
+[[bin]]
+name = "axota"
+path = "src/main.rs"
+
+[dependencies]
+axiom-types = { workspace = true }
+axiom-ports = { workspace = true }
+axiom-ipc = { workspace = true }
+axiom-config = { workspace = true }
+axkey = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+clap = { workspace = true }
+hex = { workspace = true }
+libc = { workspace = true }
+sha2 = { workspace = true }
+tracing = { workspace = true }
+signal-hook = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

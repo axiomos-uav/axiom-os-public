@@ -24,6 +24,8 @@ S = "${WORKDIR}"
 
 inherit systemd useradd
 
+USERADD_PACKAGES = "${PN}"
+
 # AXIOM-SEC-012: dedicated daemon users + shared group. Fixed ids so the
 # prod drop-ins' axkey peer-UID ACL (--anchor-sign-uids 382 etc.) and
 # 0660 group-accessible sockets stay coherent. Metal behaviour of the

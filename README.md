@@ -30,6 +30,7 @@ This is a working prototype.
 - **EV and CAN work is host and simulator only.** SocketCAN framing and a QEMU CAN simulator are in the tree. There is no vehicle-bench evidence and no safety-case claim.
 - **A live ledger anchor is optional.** `axld` can submit anchors through an opt-in IOTA client. This tree does not show a successful funded network submission.
 - **Software keys are lab-only.** `axiom-image-prod` fails the build if a service is allowed to use them.
+- **Reproducible production image build:** two `cleansstate` builds of `axiom-image-prod` under `SOURCE_DATE_EPOCH=1796822400` produced the same sha256 `4e806819dba573a75dcc7297caa4f5cdd2820e69e3a6f820f9c9987eac1ad0af`. See [public evidence](docs/compliance/evidence/prod/README.md). This is host build evidence, not device evidence.
 
 Host tests show that the logic holds on a development machine. They do not show resistance to a physical attacker.
 
